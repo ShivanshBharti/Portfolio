@@ -1,0 +1,42 @@
+import emailjs from "@emailjs/browser";
+
+// EmailJS ids are meant to be public. The recipient address is not here: it is
+// set in the "To Email" field of the template in the EmailJS dashboard.
+const SERVICE_ID = "service_wygncif";
+const TEMPLATE_ID = "template_llhdmhc";
+const PUBLIC_KEY = "K_eSEfisv-u0m6BEl";
+
+export const LIMITS = { name: 100, email: 254, message: 5000 };
+
+const LABELS = { name: "your name", email: "your email", message: "a message" };
+
+/** Returns { field: "what to fix" }, or {} when the form is valid. */
+export function validate(values) {
+  const errors = {};
+  for (const [field, limit] of Object.entries(LIMITS)) {
+    const value = (values[field] ?? "").trim();
+    if (!value) errors[field] = `Please enter ${LABELS[field]}.`;
+    else if (value.length > limit)
+      errors[field] = `Please keep this under ${limit} characters.`;
+  }
+  if (!errors.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
+    errors.email = "Please enter a valid email address.";
+  return errors;
+}
+
+export async function sendMessage(values) {
+  // Only bots fill in the hidden "company" field. Let them think it worked.
+  if (values.company) return;
+
+  await emailjs.send(
+    SERVICE_ID,
+    TEMPLATE_ID,
+    {
+      to_name: "Shivansh",
+      from_name: values.name.trim(),
+      from_email: values.email.trim(),
+      message: values.message.trim(),
+    },
+    { publicKey: PUBLIC_KEY, blockHeadless: true },
+  );
+}

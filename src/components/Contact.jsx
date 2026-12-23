@@ -1,91 +1,51 @@
-import { React, useState, useRef } from 'react'
-import { motion } from 'framer-motion'
-import { styles } from '../styles'
-import emailjs from '@emailjs/browser'
-import { SectionWrapper } from '../hoc'
-import { EarthCanvas } from './canvas'
-import { slideIn } from '../utils/motion'
+import { useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
+import { LIMITS } from '../contact/sendMessage';
+import { useContactForm } from '../contact/useContactForm';
+import { content } from '../content/content';
+import { QUICK } from '../lib/motion';
+import { Head, Panel } from './Reveal';
 
-// template_jbl284o
-// service_irv1kyw
-// m4wH1xxv4OPtkrh5f
+const FIELDS = [
+  { name: 'name', label: 'Your name', autoComplete: 'name' },
+  { name: 'email', label: 'Your email', type: 'email', autoComplete: 'email' },
+  { name: 'message', label: 'Your message', as: 'textarea', rows: 5 },
+];
+const address = content.profile.links.find(([name]) => name === 'Email')[1].slice(7);
 
-const Contact = () => {
-  const formRef = useRef()
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    message: '',
-  })
-  const [loading, setLoading] = useState(false)
-
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setForm({ ...form, [name]: value })
-  }
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    setLoading(true)
-    emailjs.send('service_irv1kyw', 'template_jbl284o', { from_name: form.name, to_name: 'Shivansh', from_email: form.email, to_email: 'sociophobe2000@gmail.com', message: form.message }, 'm4wH1xxv4OPtkrh5f')
-      .then(() => {
-        setLoading(false)
-        alert('Thanks for reaching out. I will get back to you as soon as possible.')
-        setForm({
-          name: '',
-          email: '',
-          message: '',
-        })
-
-      }, (error) => {
-        setLoading(false)
-        console.log(error)
-        alert('Something went wrong. Please try again later.')
-      })
-  }
-
+function Form({ onSent }) {
+  const form = useRef(null), { values, errors, status, onChange, onSubmit } = useContactForm();
+  useEffect(() => { if (status === 'sent') onSent(); }, [status, onSent]);
+  // The first field that needs fixing gets the focus.
+  const submit = (event) => { onSubmit(event); requestAnimationFrame(() => form.current?.querySelector('[aria-invalid=true]')?.focus()); };
   return (
-    <div className='xl:mt-12 xl:flex-row flex-col-reverse flex gap-10 overflow-hidden'>
-      <motion.div
-        variants={slideIn('left', 'tween', 0.2, 1)}
-        className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
-      >
-        <p className={styles.sectionSubText}>Get in Touch with Me</p>
-        <h3 className={styles.sectionHeadText}>Contact</h3>
-
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className='mt-12 flex flex-col gap-8'
-        >
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Name</span>
-            <input className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlined-none border-none font-medium' placeholder="What's your name?" type='text' name='name' value={form.name} onChange={handleChange} />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Email</span>
-            <input className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlined-none border-none font-medium' placeholder="What's your email?" type='email' name='email' value={form.email} onChange={handleChange} />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Message</span>
-            <textarea className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlined-none border-none font-medium' placeholder="What do you want to say?" type='text' rows="7" name='message' value={form.message} onChange={handleChange} />
-          </label>
-          <button
-            type='submit'
-            className='bg-tertiary py-3 px-8 w-fit text-white font-bold shadow-md shadow-primary rounded-xl outline-none'
-          >
-            {loading ? 'Sending...' : 'Send'}
-          </button>
-        </form>
-      </motion.div>
-      <motion.div
-        variants={slideIn('right', 'tween', 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
-      >
-        <EarthCanvas />
-      </motion.div>
-    </div>
-  )
+    <form ref={form} className="contact-form" noValidate onSubmit={submit}>
+      {FIELDS.map(({ name, label, as: Field = 'input', ...more }) => (
+        <div key={name} className="field">
+          <label htmlFor={`contact-${name}`}>{label}</label>
+          <Field id={`contact-${name}`} name={name} value={values[name]} onChange={onChange} maxLength={LIMITS[name]} required aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `contact-${name}-error` : undefined} {...more} />
+          {errors[name] && <p className="form-error" id={`contact-${name}-error`}>{errors[name]}</p>}
+        </div>
+      ))}
+      <motion.button type="submit" disabled={status === 'sending'} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }} transition={QUICK}>{status === 'sending' ? 'Sending' : 'Send message'}</motion.button>
+      <input className="trap" name="company" value={values.company} onChange={onChange} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <p className="form-note" role="status">
+        {status === 'sent' && 'Thank you. Your message is on its way.'}
+        {status === 'error' && <>Your message could not be sent. Please try again, or write to <a href={`mailto:${address}`}>{address}</a>.</>}
+      </p>
+    </form>
+  );
 }
 
-export default SectionWrapper(Contact, "contact")
+export default function Contact({ onSent }) {
+  const { name, place } = content.profile;
+  return (
+    <section id="contact" tabIndex={-1} data-ground="0" data-key="">
+      <div className="in">
+        <Head>Contact</Head>
+        <Panel><Form onSent={onSent} /></Panel>
+      </div>
+      <footer>{name}, {place}</footer>
+    </section>
+  );
+}

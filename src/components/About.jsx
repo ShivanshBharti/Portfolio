@@ -1,66 +1,27 @@
-import React from "react";
-import { Tilt } from "react-tilt";
-import { motion } from "framer-motion";
+import { useState } from 'react';
+import { motion } from 'motion/react';
+import { content } from '../content/content';
+import { QUICK } from '../lib/motion';
+import { Head, Panel } from './Reveal';
 
-import { styles } from "../styles";
-import { services } from "../constants";
-import { SectionWrapper } from "../hoc";
-import { fadeIn, textVariant } from "../utils/motion";
-
-const ServiceCard = ({ index, title, icon }) => (
-  <Tilt className='xs:w-[250px] w-full'>
-    <motion.div
-      variants={fadeIn("right", "spring", index * 0.5, 0.75)}
-      className='w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card'
-    >
-      <div
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className='bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col'
-      >
-        <img
-          src={icon}
-          alt='web-development'
-          className='w-16 h-16 object-contain'
-        />
-
-        <h3 className='text-white text-[20px] font-bold text-center'>
-          {title}
-        </h3>
-      </div>
-    </motion.div>
-  </Tilt>
-);
-
-const About = () => {
+/** tell: sends a message to the 3D world (see App.jsx). */
+export default function About({ tell }) {
+  const [chosen, setChosen] = useState(0);
+  const choose = (i) => { setChosen(i); tell('chooseService', i); };
   return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>Overview.</h2>
-      </motion.div>
-
-      <motion.p
-        variants={fadeIn("", "", 0.1, 1)}
-        className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
-      >
-        I am a skilled full-stack developer with expertise in Django, Django REST Framework, and React.js.
-        With a strong industry background, I bring a wealth of experience in building robust web applications.
-        My passion lies in creating seamless user experiences and scalable solutions.
-        Let's work together to transform your ideas into reality!
-
-      </motion.p>
-
-      <div className='mt-20 flex flex-wrap gap-10'>
-        {services.map((service, index) => (
-          <ServiceCard key={service.title} index={index} {...service} />
-        ))}
+    <section id="about" className="flip" tabIndex={-1} data-ground="0" data-key="">
+      <div className="in">
+        <Head>About</Head>
+        <Panel><p>{content.profile.bio}</p></Panel>
+        <Panel className="serve">
+          {content.services.map(({ name }, i) => (
+            <motion.button key={name} type="button" aria-pressed={i === chosen} onClick={() => choose(i)} whileTap={{ scale: 0.96 }} transition={QUICK}>
+              {i === chosen && <motion.i className="mark" layoutId="chosen-service" transition={{ type: 'spring', stiffness: 320, damping: 30 }} />}
+              <span>{name}</span>
+            </motion.button>
+          ))}
+        </Panel>
       </div>
-    </>
+    </section>
   );
-};
-
-export default SectionWrapper(About, "about");
+}
