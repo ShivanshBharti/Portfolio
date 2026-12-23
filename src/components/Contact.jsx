@@ -38,14 +38,12 @@ function Form({ onSent }) {
 }
 
 export default function Contact({ onSent }) {
-  const { name, place } = content.profile;
   return (
     <section id="contact" tabIndex={-1} data-ground="0" data-key="">
       <div className="in">
         <Head>Contact</Head>
         <Panel><Form onSent={onSent} /></Panel>
       </div>
-      <footer>{name}, {place}</footer>
     </section>
   );
 }
