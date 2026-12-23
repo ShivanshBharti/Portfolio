@@ -90,8 +90,8 @@ dt{color:var(--t);font-weight:600}dd{margin:0}
 [aria-invalid=true]{outline:3px solid var(--a)}
 .gauge{position:fixed;z-index:3;right:20px;top:50%;transform:translateY(-50%);color:var(--t);background:var(--s);border-radius:20px;padding:6px 0;width:36px}
 .gauge::before{content:'';position:absolute;right:17px;top:28px;bottom:28px;width:2px;background:currentColor;opacity:.4;pointer-events:none}
-.gauge a{display:flex;align-items:center;justify-content:flex-end;gap:12px;height:44px;text-decoration:none;font-size:15px;font-weight:600}
-.gauge a span{opacity:0;background:var(--s);padding:8px 14px;border-radius:18px;pointer-events:none;white-space:nowrap}.gauge a:hover span,.gauge a:focus-visible span{opacity:1}
+.gauge a{position:relative;display:flex;align-items:center;justify-content:flex-end;height:44px;text-decoration:none;font-size:15px;font-weight:600}
+.gauge a span{position:absolute;right:calc(100% + 8px);opacity:0;background:var(--s);padding:8px 14px;border-radius:18px;pointer-events:none;white-space:nowrap}.gauge a:hover span,.gauge a:focus-visible span{opacity:1}
 .gauge a::after{content:'';flex:none;width:10px;height:10px;margin-right:13px;border-radius:5px;background:currentColor}
 .gauge i{pointer-events:none;position:absolute;right:11px;top:15px;width:14px;height:26px;border-radius:7px;background:var(--req);box-shadow:0 0 0 2px var(--t)}
 
