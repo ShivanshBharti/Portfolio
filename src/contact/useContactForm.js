@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { sendMessage, validate } from "./sendMessage";
 
-const EMPTY = { name: "", email: "", message: "", company: "" };
+const EMPTY = { name: "", email: "", message: "", leave_empty: "" };
 
 /**
  * Contact form logic with no styling, so any design can use it.
@@ -9,8 +9,9 @@ const EMPTY = { name: "", email: "", message: "", company: "" };
  *   const { values, errors, status, onChange, onSubmit } = useContactForm();
  *
  * status is "idle", "sending", "sent" or "error". What was typed is kept when
- * sending fails. Render a visually hidden input named "company" with
+ * sending fails. Render a visually hidden input named "leave_empty" with
  * tabIndex={-1} and autoComplete="off" as the spam trap.
+ * Its name must not be one that browsers fill in by themselves, such as "company".
  */
 export function useContactForm() {
   const [values, setValues] = useState(EMPTY);

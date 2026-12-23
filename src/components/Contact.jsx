@@ -28,7 +28,7 @@ function Form({ onSent }) {
         </div>
       ))}
       <motion.button type="submit" disabled={status === 'sending'} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }} transition={QUICK}>{status === 'sending' ? 'Sending' : 'Send message'}</motion.button>
-      <input className="trap" name="company" value={values.company} onChange={onChange} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <input className="trap" name="leave_empty" value={values.leave_empty} onChange={onChange} tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" aria-hidden="true" />
       <p className="form-note" role="status">
         {status === 'sent' && 'Thank you. Your message is on its way.'}
         {status === 'error' && <>Your message could not be sent. Please try again, or write to <a href={`mailto:${address}`}>{address}</a>.</>}

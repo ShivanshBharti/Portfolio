@@ -23,8 +23,8 @@ export function validate(values) {
 }
 
 export async function sendMessage(values) {
-  // Only bots fill in the hidden "company" field. Let them think it worked.
-  if (values.company) return;
+  // Only bots should fill in this hidden field. If a browser ever does it for a person, they must hear that nothing was sent.
+  if (values.leave_empty) throw new Error("The hidden field was filled in, so nothing was sent.");
 
   // Loaded only now: EmailJS reads localStorage as it loads, which throws where the browser blocks storage.
   const { default: emailjs } = await import("@emailjs/browser");
