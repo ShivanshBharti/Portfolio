@@ -2,9 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./src/assets/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shivansh Portfolio</title>
+    <title>Shivansh Bharti, Software Development Engineer</title>
+    <meta name="description" content="Shivansh Bharti is a software development engineer in Mumbai who builds backend systems, AI data pipelines and the interfaces on top of them." />
+    <meta name="theme-color" content="#eef2f5" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script>
+      // Sets the theme before the first paint, so a dark page never flashes white. src/theme/theme.js does the rest.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) { /* storage may be blocked */ }
+        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
