@@ -5,7 +5,6 @@ import { PALETTE } from './palette';
 
 const KEY = 'theme'; // also read in index.html, before the first paint
 const html = document.documentElement;
-const system = matchMedia('(prefers-color-scheme: dark)');
 const blend = (a, b, k) => Object.fromEntries(Object.keys(b).map((n) => [n, n === 'g' ? b.g.map((c, i) => hexMix(a.g[i], c, k)) : hexMix(a[n], b[n], k)]));
 
 let saved = null;
@@ -16,7 +15,7 @@ try { saved = localStorage.getItem(KEY); } catch { /* storage may be blocked */ 
  * night: 0 light, 1 dark.
  */
 export const theme = {
-  mode: PALETTE[saved] ? saved : system.matches ? 'dark' : 'light',
+  mode: PALETTE[saved] ? saved : 'light',
   palette: null, night: 0,
   /** Calls fn with the palette now and after every change. Returns a function that stops it. */
   onPaint(fn) { painters.add(fn); fn(theme.palette, theme.night); return () => painters.delete(fn); },
@@ -42,8 +41,6 @@ function setMode(mode) {
   readers.forEach((fn) => fn());
 }
 setMode(theme.mode);
-// Until the visitor chooses, the site follows the device.
-system.addEventListener('change', () => { if (!saved) setMode(system.matches ? 'dark' : 'light'); });
 
 /** Switches to the other theme and remembers it. */
 export function toggleTheme() {

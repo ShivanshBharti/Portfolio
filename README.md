@@ -28,7 +28,7 @@ The scene lines up with the page through `data-key`: each element that has it ge
 
 On screens narrower than 760 px the scene is not fixed behind the page. Each part has a `<Figure />` above its words, and the same scene draws each one's object into it (`aim` in `src/scene/world.js`).
 
-Visitors get the theme of their device until they use the switch in the header. With reduced motion turned on, nothing moves by itself. Without WebGL, the page shows without the 3D scene.
+Visitors get the light theme, whatever their device is set to, until they use the switch in the header. Their choice is remembered. With reduced motion turned on, nothing moves by itself. Without WebGL, the page shows without the 3D scene.
 
 ## Contact form
 
