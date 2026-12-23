@@ -1,6 +1,6 @@
 # Shivansh Bharti's portfolio
 
-A single page built with React, Three.js and Motion. A set of small blocks follows the visitor down the page and builds a different object for each section. Live at https://shivanshbharti.github.io/React_Portfolio/
+A single page built with React, Three.js and Motion. A set of small blocks follows the visitor down the page and builds a different object for each section. Live at https://shivanshbharti.github.io/Portfolio/
 
 ## Run it
 
