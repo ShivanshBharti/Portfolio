@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { content } from '../content/content';
 import { QUICK } from '../lib/motion';
-import { Head, Panel } from './Reveal';
+import { Figure, Head, Panel } from './Reveal';
 
 /** tell: sends a message to the 3D world (see App.jsx). */
 export default function About({ tell }) {
@@ -12,6 +12,7 @@ export default function About({ tell }) {
     <section id="about" className="flip" tabIndex={-1} data-ground="0" data-key="">
       <div className="in">
         <Head>About</Head>
+        <Figure />
         <Panel><p>{content.profile.bio}</p></Panel>
         <Panel className="serve">
           {content.services.map(({ name }, i) => (

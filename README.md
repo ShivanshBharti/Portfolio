@@ -26,6 +26,8 @@ npm run build    # the finished site, in dist/
 
 The scene lines up with the page through `data-key`: each element that has it gets one entry in `POSES`, in order. A new job, point or project adds its own entry. A new job or project also needs an object in `FORMS`, in the same place in the order.
 
+On screens narrower than 760 px the scene is not fixed behind the page. Each part has a `<Figure />` above its words, and the same scene draws each one's object into it (`aim` in `src/scene/world.js`).
+
 Visitors get the theme of their device until they use the switch in the header. With reduced motion turned on, nothing moves by itself. Without WebGL, the page shows without the 3D scene.
 
 ## Contact form

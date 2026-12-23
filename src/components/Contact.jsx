@@ -4,7 +4,7 @@ import { LIMITS } from '../contact/sendMessage';
 import { useContactForm } from '../contact/useContactForm';
 import { content } from '../content/content';
 import { QUICK } from '../lib/motion';
-import { Head, Panel } from './Reveal';
+import { Figure, Head, Panel } from './Reveal';
 
 const FIELDS = [
   { name: 'name', label: 'Your name', autoComplete: 'name' },
@@ -42,6 +42,7 @@ export default function Contact({ onSent }) {
     <section id="contact" tabIndex={-1} data-ground="0" data-key="">
       <div className="in">
         <Head>Contact</Head>
+        <Figure />
         <Panel><Form onSent={onSent} /></Panel>
       </div>
     </section>

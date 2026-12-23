@@ -1,6 +1,6 @@
 import { content } from '../content/content';
 import { QUICK } from '../lib/motion';
-import { Head, Item, Leaving, Panel } from './Reveal';
+import { Figure, Head, Item, Leaving, Panel } from './Reveal';
 
 const TIERS = ['Interface', 'API', 'Data, AI and delivery'];
 
@@ -13,6 +13,7 @@ export default function Technologies({ tell }) {
         <Head>Technologies</Head>
         {TIERS.map((tier, t) => (
           <Leaving key={tier} className="tier" data-key="">
+            <Figure />
             <Panel>
               <h3>{tier}</h3>
               <div className="words">
@@ -22,6 +23,7 @@ export default function Technologies({ tell }) {
           </Leaving>
         ))}
         <Leaving className="tier" data-key="">
+          <Figure />
           <Panel>
             <h3>Full skill list</h3>
             <dl>

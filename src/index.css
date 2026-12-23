@@ -7,7 +7,8 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
 img{display:block;max-width:100%}a{color:inherit}
 button,input,textarea{font:inherit;color:inherit}
 #stage canvas{display:block;width:100%;height:100%}
-#stage{position:fixed;left:0;top:0;width:100%;height:100dvh;z-index:0;pointer-events:none}
+.figure{display:none}
+#stage{position:fixed;left:0;top:0;width:100%;height:100dvh;z-index:2;pointer-events:none}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .contact-form,.field{display:grid;gap:8px}
 .contact-form input,.contact-form textarea{width:100%;min-height:48px;padding:12px 14px;font-size:17px;border-radius:0;resize:vertical}
@@ -95,35 +96,28 @@ dt{color:var(--t);font-weight:600}dd{margin:0}
 .gauge i{pointer-events:none;position:absolute;right:11px;top:15px;width:14px;height:26px;border-radius:7px;background:var(--req);box-shadow:0 0 0 2px var(--t)}
 
 
-/* ---------- phones: the scene is a band at the top, and the words run under it as plain text, without cards ---------- */
+/* ---------- phones: each part has its own 3D object above its words, and everything scrolls together ---------- */
 @media(max-width:759px){
- html{--band:30dvh;scroll-padding-top:var(--band)}
  body{font-size:16.5px;line-height:1.6}
  section{padding-inline:24px;--clear:0px}.in,.duo .in>*{width:100%}
- #stage{height:var(--band);z-index:4;background:var(--now,var(--g1))}
- #stage::after{content:'';position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(var(--now,var(--g1)),transparent)}
- .leads{display:none}
-
- /* The progress line runs along the top edge. */
- .gauge{inset:0 0 auto;transform:none;width:auto;height:3px;padding:0;background:none;border-radius:0;z-index:6}
- .gauge a,.gauge::before{display:none}
- .gauge i{left:0;top:0;height:3px;width:100%;border-radius:0;box-shadow:none;transform-origin:0 0;transform:scaleX(var(--at,0))!important}
+ #stage,.leads,.gauge{display:none}
+ .figure{display:block;height:78vw;margin:0 -24px 8px}.figure canvas{display:block;width:100%;height:100%}.no3d .figure{display:none}
 
  .top{z-index:5;padding:10px 14px 0 24px}.top>a{line-height:1.2}
  .social{gap:0}.social :is(a,button){background:none}
 
  h1{font-size:38px;margin-bottom:14px}h2{font-size:34px}h3{font-size:22px}h4{font-size:19px}
- .head{position:relative;padding:0 0 14px;margin-bottom:28px}.head[data-stuck]{background:none}
- #top{min-height:0;padding-top:calc(var(--band) + 28px);padding-bottom:0}.role{font-size:17px;text-wrap:balance}.line{margin-bottom:26px}
+ .head{position:relative;padding:0 0 14px;margin-bottom:12px}.head[data-stuck]{background:none}
+ #top{min-height:0;padding-top:64px;padding-bottom:0}.role{font-size:17px}.role span{display:inline-block}.line{margin-bottom:26px}
  #about,#work,#technologies,#projects,#education{padding-block:104px 0;min-height:0}
- #contact{min-height:calc(100dvh - var(--band));padding-block:104px 24px}
+ #contact{min-height:0;padding-block:104px 24px}
 
  .panel{background:none;border-radius:0;padding:0}.pt .panel,.tier .panel,.pt[data-on] .panel,.tier[data-on] .panel{box-shadow:none}
  .serve{margin-top:28px}.serve button{padding:0 14px;font-size:18px}.mark{background:var(--s)}
  .job:not(:last-child){padding-bottom:88px}.pt{padding-top:44px}.pt .big{font-size:46px;margin-bottom:8px}.pt h4+p{margin-top:6px}
- .tier:not(:last-child){padding-bottom:48px}.words{margin-top:8px}.words button{min-height:44px;border:0;font-size:17px}
+ .tier:not(:last-child){padding-bottom:56px}.words{margin-top:8px}.words button{min-height:44px;border:0;font-size:17px}
  dl{margin-top:16px}dl div{grid-template-columns:1fr;gap:2px;padding:0 0 18px;border:0}
- .proj{padding-bottom:0}.proj:not(:last-child){padding-bottom:88px}.shot{margin-bottom:20px}
+ .proj{padding-bottom:0}.proj:not(:last-child){padding-bottom:88px}.shot{margin-bottom:20px}.shot.drawn{display:none}
  .tags{gap:4px 16px;margin-top:14px}.tags li{border:0;padding:0;color:var(--m);font-weight:600}
  .edu .panel+.panel{margin-top:44px}.certs{margin-top:12px}.certs li{padding:0 0 14px;border:0}
  .contact-form input:not(.trap),.contact-form textarea{background:var(--s);border-color:var(--l)}

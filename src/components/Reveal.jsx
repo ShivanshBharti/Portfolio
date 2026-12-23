@@ -27,11 +27,7 @@ export function Leaving({ as = 'div', children, ...props }) {
   const ref = useRef(null), still = useReducedMotion(), [line, setLine] = useState(100), Tag = motion[as];
   useEffect(() => {
     const head = ref.current.closest('section').querySelector('.head');
-    const measure = () => {
-      // On phones the title scrolls away, and the band with the 3D scene is what the words go under.
-      const band = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      setLine(Math.round(band + (getComputedStyle(head).position === 'sticky' ? head.offsetHeight : 0)));
-    };
+    const measure = () => setLine(getComputedStyle(head).position === 'sticky' ? head.offsetHeight : -200); // on phones the title scrolls away, and so do the words, without fading
     const watch = new ResizeObserver(measure);
     watch.observe(head);
     addEventListener('resize', measure);
@@ -41,6 +37,9 @@ export function Leaving({ as = 'div', children, ...props }) {
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]), scale = useTransform(scrollYProgress, [0, 1], [1, 0.93]);
   return <Tag ref={ref} style={still ? undefined : { opacity, scale }} {...props}>{children}</Tag>;
 }
+
+/** On phones: the place for the 3D object of a part, above its words. The scene draws it (see scene/world.js). Hidden on larger screens. */
+export const Figure = () => <div className="figure" aria-hidden="true"><canvas /></div>;
 
 /** Words that rise out of a line, one by one. */
 export function Rising({ text, now }) {

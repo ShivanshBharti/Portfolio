@@ -23,21 +23,31 @@ export function startStage(canvas, root) {
       this.py += (this.ty - this.py) * k;
       if (!this.reduced) this.t += dt;
       this.scroll = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
-      this.world.update(dt);
-      gl.render(this.world.scene, this.world.camera);
+      const { world } = this;
+      world.update(dt);
+      if (!this.narrow) return gl.render(world.scene, world.camera);
+      // On phones each part has its own picture in the page, so that it scrolls exactly with the words. The ones on the screen are drawn in turn.
+      for (const figure of world.figures) {
+        const { top, bottom } = figure.el.getBoundingClientRect();
+        if (bottom < -40 || top > innerHeight + 40) continue;
+        world.aim(figure, dt);
+        gl.render(world.scene, world.camera);
+        const to = figure.canvas.getContext('2d');
+        to.clearRect(0, 0, figure.canvas.width, figure.canvas.height);
+        to.drawImage(canvas, 0, 0);
+      }
     },
     destroy,
   };
 
   const size = () => {
     stage.narrow = innerWidth < 760;
-    stage.w = canvas.clientWidth || innerWidth;
-    stage.h = canvas.clientHeight || innerHeight;
-    gl.setPixelRatio(Math.min(devicePixelRatio, stage.narrow ? 1.25 : 1.75));
+    const { figures } = stage.world, box = stage.narrow ? figures[0].el : canvas; // all the pictures have the same size
+    stage.w = box.clientWidth || innerWidth;
+    stage.h = box.clientHeight || innerHeight;
+    gl.setPixelRatio(Math.min(devicePixelRatio, stage.narrow ? 2 : 1.75));
     gl.setSize(stage.w, stage.h, false);
-    const { camera } = stage.world;
-    camera.aspect = stage.w / stage.h;
-    camera.updateProjectionMatrix();
+    if (stage.narrow) for (const f of figures) Object.assign(f.canvas, { width: canvas.width, height: canvas.height });
     stage.dirty = true;
   };
 
