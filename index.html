@@ -15,6 +15,16 @@
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       })();
     </script>
+    <script>
+      // A refresh starts at the top. The menu leaves #about and the like in the address, which would lead back there.
+      // Opening a link such as #contact still goes to that part.
+      (function () {
+        var visit = performance.getEntriesByType('navigation')[0];
+        if (!visit || visit.type !== 'reload') return;
+        history.scrollRestoration = 'manual';
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
