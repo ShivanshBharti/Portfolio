@@ -1,5 +1,3 @@
-import emailjs from "@emailjs/browser";
-
 // EmailJS ids are meant to be public. The recipient address is not here: it is
 // set in the "To Email" field of the template in the EmailJS dashboard.
 const SERVICE_ID = "service_wygncif";
@@ -28,6 +26,8 @@ export async function sendMessage(values) {
   // Only bots fill in the hidden "company" field. Let them think it worked.
   if (values.company) return;
 
+  // Loaded only now: EmailJS reads localStorage as it loads, which throws where the browser blocks storage.
+  const { default: emailjs } = await import("@emailjs/browser");
   await emailjs.send(
     SERVICE_ID,
     TEMPLATE_ID,

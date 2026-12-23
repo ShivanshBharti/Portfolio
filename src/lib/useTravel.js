@@ -14,13 +14,13 @@ export function useTravel() {
       if (!to || event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
       stop();
-      if (link.hash !== location.hash) history.pushState(null, '', link.hash);
       to.focus({ preventScroll: true });
       const from = scrollY, html = document.documentElement, room = html.scrollHeight - innerHeight;
       const end = clamp(from + to.getBoundingClientRect().top - (parseFloat(getComputedStyle(html).scrollPaddingTop) || 0), 0, room);
       const step = (k) => scrollTo({ top: mix(from, end, k), behavior: 'instant' });
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) step(1);
       else trip = animate(0, 1, { duration: clamp(Math.abs(end - from) / 3200, 0.7, 1.7), ease: [0.65, 0, 0.2, 1], onUpdate: step });
+      if (link.hash !== location.hash) history.pushState(null, '', link.hash);
     }, { signal: off.signal });
 
     // A link to a section from another page: the section only exists now.
