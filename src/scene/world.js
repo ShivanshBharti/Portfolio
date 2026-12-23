@@ -95,8 +95,8 @@ export function createWorld(root, stage) {
     }
     const a = POSES[i], b = POSES[Math.min(i + 1, POSES.length - 1)];
     // When the stack changes sides it leaves early, so it is out of the way before the next words arrive.
-    // Between two objects on opposite sides the crossing follows the open gap in the words, so the blocks fly through clear space.
-    if (a.form !== b.form && a.x * b.x < 0) { const [p, q] = gaps[i], t0 = s.narrow ? s.h : 0, g = (p.getBoundingClientRect().bottom + q.getBoundingClientRect().top) / 2; const from = Math.min(mix(t0, innerHeight, .84), i ? 1e9 : g + scrollY - 8); k = clamp((from - g) / ((innerHeight - t0) * .64)); if (s.reduced) k = Math.round(k); }
+    // Between two objects on opposite sides the crossing follows the open gap in the words, so the blocks fly through clear space. On phones nothing changes sides: the blocks rebuild in the middle of their band.
+    if (!s.narrow && a.form !== b.form && a.x * b.x < 0) { const [p, q] = gaps[i], g = (p.getBoundingClientRect().bottom + q.getBoundingClientRect().top) / 2; const from = Math.min(innerHeight * .84, i ? 1e9 : g + scrollY - 8); k = clamp((from - g) / (innerHeight * .64)); if (s.reduced) k = Math.round(k); }
     else k = s.reduced ? Math.round(k) : a.form !== b.form ? smooth(.28, .72, k) : a.x * b.x < 0 ? smooth(.08, .6, k) : smooth(.22, .85, k);
     // A spring carries the camera and the layers from pose to pose, so they settle instead of stopping.
     for (const p in now) { const to = mix(a[p], b[p], k); if (s.reduced) { now[p] = to; speed[p] = 0; } else { speed[p] += ((to - now[p]) * 46 - speed[p] * 11.5) * dt; now[p] += speed[p] * dt; } }
@@ -108,7 +108,7 @@ export function createWorld(root, stage) {
     const az = THREE.MathUtils.degToRad(now.az + s.px * 4), el = THREE.MathUtils.degToRad(now.el - s.py * 3), far = now.dist * (s.narrow ? 1.02 : Math.max(1, 1.8 / (s.w / s.h)) * (1 + Math.max(0, 1100 - s.w) / 1000)); // smaller windows step back, so the objects stay clear of the words
     camera.position.set(Math.sin(az) * Math.cos(el) * far, now.y + Math.sin(el) * far, Math.cos(az) * Math.cos(el) * far); camera.lookAt(0, now.y, 0);
     // The request and its trail belong to the stack in About. The blocks fly in front of the words.
-    const last = FORMS.length - 1, whole = 1 - smooth(.07, .24, Math.abs(now.form - 1)), wide = 2 * Math.tan(Math.PI / 12) * far * s.w / s.h * (s.narrow ? .3 : 1);
+    const last = FORMS.length - 1, whole = 1 - smooth(.07, .24, Math.abs(now.form - 1)), wide = 2 * Math.tan(Math.PI / 12) * far * s.w / s.h * (s.narrow ? 0 : 1);
     req.scale.setScalar(Math.max(.001, whole)); tail.visible = whole > .5; canvas.parentElement.style.zIndex = s.narrow ? '' : 2; right.set(Math.cos(az), 0, -Math.sin(az));
     // In About, the chosen service lights the layers it covers. A pointed-at technology lights its part of the object. At Invento, each point lights the part of the robot it is about.
     const word = lit >= 0 && Math.round(now.form) === 4 + (lit >> 2) ? lit % 4 : -1, job = near - 2 - JOBS[0], body = job >= 0 && job < JOBS[1] ? job : -1;
@@ -123,9 +123,9 @@ export function createWorld(root, stage) {
       for (let n = 0; n < WAKE; n++) { on(angle - .42 - n * .1, dummy.position); dummy.quaternion.copy(plane.quaternion); dummy.scale.setScalar(Math.max(.001, shown * (1 - n / WAKE))); dummy.updateMatrix(); wake.setMatrixAt(n, dummy.matrix); } wake.instanceMatrix.needsUpdate = true;
     }
     // The character looks at the pointer: the distance from its face, eased off towards the edges of the window.
-    const follow = s.moved && !touch && !s.reduced; LOOK.x = follow ? Math.tanh((s.px - 2 * now.x * (s.narrow ? .3 : 1)) * 1.5) : 0; LOOK.y = follow ? Math.tanh((s.py - .15) * 1.5) : 0;
+    const follow = s.moved && !touch && !s.reduced; LOOK.x = follow ? Math.tanh((s.px - 2 * now.x * (s.narrow ? 0 : 1)) * 1.5) : 0; LOOK.y = follow ? Math.tanh((s.py - .15) * 1.5) : 0;
     blocks.update(clamp(now.form, 0, last), { side: n => (SIDE[n] - now.x) * wide, right, turn: now.turn, light, t: s.t, dt: s.reduced ? 0 : dt, arrive, since });
-    camera.setViewOffset(s.w, s.h, -now.x * s.w * (s.narrow ? .3 : 1), 0, s.w, s.h);
+    camera.setViewOffset(s.w, s.h, -now.x * s.w * (s.narrow ? 0 : 1), 0, s.w, s.h);
     const onRight = el => { const m = movers.get(el); return m ? (i < m.lo ? POSES[m.lo].title : i >= m.hi ? POSES[m.hi].title : now.title) > .5 : !!el.closest('.flip'); };
     for (const [el, m] of movers) el.style.transform = !s.narrow && onRight(el) ? `translateX(${m.across.offsetLeft}px)` : '';
     // Bare words show only while the stack is on the other side, so it never passes through them. (Panels have their own ground.)

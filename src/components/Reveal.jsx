@@ -27,7 +27,11 @@ export function Leaving({ as = 'div', children, ...props }) {
   const ref = useRef(null), still = useReducedMotion(), [line, setLine] = useState(100), Tag = motion[as];
   useEffect(() => {
     const head = ref.current.closest('section').querySelector('.head');
-    const measure = () => setLine(Math.round((parseFloat(getComputedStyle(head).top) || 0) + head.offsetHeight));
+    const measure = () => {
+      // On phones the title scrolls away, and the band with the 3D scene is what the words go under.
+      const band = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      setLine(Math.round(band + (getComputedStyle(head).position === 'sticky' ? head.offsetHeight : 0)));
+    };
     const watch = new ResizeObserver(measure);
     watch.observe(head);
     addEventListener('resize', measure);
