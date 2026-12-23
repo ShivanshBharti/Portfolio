@@ -47,6 +47,7 @@ test("a valid message is sent once, without a recipient, and the form clears", a
   expect(emailjs.send).toHaveBeenCalledTimes(1);
   expect(emailjs.send.mock.calls[0][2]).toEqual({
     to_name: "Shivansh", from_name: "Asha", from_email: "asha@example.com", message: "Hello",
+    name: "Asha", email: "asha@example.com", title: "Message from Asha", time: expect.any(String),
   });
   expect(status()).toBe("sent");
   expect(screen.getByLabelText("message").value).toBe("");

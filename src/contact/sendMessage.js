@@ -28,13 +28,19 @@ export async function sendMessage(values) {
 
   // Loaded only now: EmailJS reads localStorage as it loads, which throws where the browser blocks storage.
   const { default: emailjs } = await import("@emailjs/browser");
+  const name = values.name.trim(), email = values.email.trim();
   await emailjs.send(
     SERVICE_ID,
     TEMPLATE_ID,
     {
       to_name: "Shivansh",
-      from_name: values.name.trim(),
-      from_email: values.email.trim(),
+      // Both spellings, because EmailJS's own templates use {{name}} and {{email}}.
+      from_name: name,
+      from_email: email,
+      name,
+      email,
+      title: `Message from ${name}`,
+      time: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }),
       message: values.message.trim(),
     },
     { publicKey: PUBLIC_KEY, blockHeadless: true },
